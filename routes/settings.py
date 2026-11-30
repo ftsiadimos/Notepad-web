@@ -8,6 +8,7 @@ from app import db
 from models import AppSetting, Category, Note
 from utils.helpers import (
     DEFAULT_OLLAMA_MODEL,
+    DEFAULT_OLLAMA_TIMEOUT,
     DEFAULT_OLLAMA_URL,
     fetch_ollama_models,
     get_setting_value,
@@ -24,11 +25,37 @@ def settings():
     if request.method == 'POST':
         ollama_url = request.form.get('ollama_url', '').strip()
         ollama_model = request.form.get('ollama_model', '').strip()
+        ollama_timeout = request.form.get('ollama_timeout', '').strip()
         theme = request.form.get('theme', 'light').strip()
         ai_instructions = request.form.get('ai_instructions', '').strip()
 
+        try:
+            ollama_timeout_seconds = int(ollama_timeout)
+            if ollama_timeout_seconds <= 0 or ollama_timeout_seconds > 3600:
+                raise ValueError
+        except ValueError:
+            flash('AI request timeout must be between 1 and 3600 seconds.', 'warning')
+            available_models = [ollama_model] if ollama_model else []
+            current_theme = get_setting_value('theme', 'light')
+            categories = Category.query.all()
+            return render_template(
+                'settings.html',
+                ollama_url=ollama_url,
+                ollama_model=ollama_model,
+                ollama_timeout=ollama_timeout,
+                available_models=available_models,
+                model_fetch_error=model_fetch_error,
+                default_url=DEFAULT_OLLAMA_URL,
+                default_model=DEFAULT_OLLAMA_MODEL,
+                default_timeout=DEFAULT_OLLAMA_TIMEOUT,
+                current_theme=current_theme,
+                ai_instructions=ai_instructions,
+                categories=categories,
+            )
+
         set_setting_value('theme', theme)
         set_setting_value('ai_instructions', ai_instructions)
+        set_setting_value('ollama_timeout', str(ollama_timeout_seconds))
 
         if ollama_url and not (ollama_url.startswith('http://') or ollama_url.startswith('https://')):
             flash('Ollama API URL must start with http:// or https://', 'warning')
@@ -39,11 +66,14 @@ def settings():
                 'settings.html',
                 ollama_url=ollama_url,
                 ollama_model=ollama_model,
+                ollama_timeout=ollama_timeout,
                 available_models=available_models,
                 model_fetch_error=model_fetch_error,
                 default_url=DEFAULT_OLLAMA_URL,
                 default_model=DEFAULT_OLLAMA_MODEL,
+                default_timeout=DEFAULT_OLLAMA_TIMEOUT,
                 current_theme=current_theme,
+                ai_instructions=ai_instructions,
                 categories=categories,
             )
 
@@ -59,6 +89,10 @@ def settings():
 
     ollama_url = get_setting_value('ollama_api_url', os.environ.get('OLLAMA_API_URL', DEFAULT_OLLAMA_URL))
     ollama_model = get_setting_value('ollama_model', os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL))
+    ollama_timeout = get_setting_value(
+        'ollama_timeout',
+        os.environ.get('OLLAMA_TIMEOUT', str(DEFAULT_OLLAMA_TIMEOUT)),
+    )
     current_theme = get_setting_value('theme', 'light')
     ai_instructions = get_setting_value('ai_instructions', '')
     categories = Category.query.all()
@@ -73,10 +107,12 @@ def settings():
         'settings.html',
         ollama_url=ollama_url,
         ollama_model=ollama_model,
+        ollama_timeout=ollama_timeout,
         available_models=available_models,
         model_fetch_error=model_fetch_error,
         default_url=DEFAULT_OLLAMA_URL,
         default_model=DEFAULT_OLLAMA_MODEL,
+        default_timeout=DEFAULT_OLLAMA_TIMEOUT,
         current_theme=current_theme,
         ai_instructions=ai_instructions,
         categories=categories,

@@ -126,6 +126,7 @@ export FLASK_RUN_PORT=5223
 export FLASK_DEBUG=False
 export SECRET_KEY=change-me-in-production
 export DATABASE_URL=sqlite:///notepad.db
+export OLLAMA_TIMEOUT=300
 ```
 
 You can also put these in a `.env` file if your workflow loads it automatically.
@@ -136,6 +137,7 @@ The app includes a Settings screen where you can configure:
 
 - Ollama API URL
 - Ollama model name
+- AI request timeout (default: 300 seconds)
 - Theme preference
 
 If you are running Ollama locally, the default URL is usually:

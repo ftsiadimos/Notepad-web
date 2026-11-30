@@ -6,7 +6,12 @@ from urllib import request as urllib_request
 
 from flask import jsonify, request
 
-from utils.helpers import DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_URL, get_setting_value
+from utils.helpers import (
+    DEFAULT_OLLAMA_MODEL,
+    DEFAULT_OLLAMA_TIMEOUT,
+    DEFAULT_OLLAMA_URL,
+    get_setting_value,
+)
 
 from . import main_bp
 
@@ -23,6 +28,16 @@ def ai_chat():
 
     ollama_url = get_setting_value('ollama_api_url', os.environ.get('OLLAMA_API_URL', DEFAULT_OLLAMA_URL)).rstrip('/')
     ollama_model = get_setting_value('ollama_model', os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL))
+    timeout_value = get_setting_value(
+        'ollama_timeout',
+        os.environ.get('OLLAMA_TIMEOUT', str(DEFAULT_OLLAMA_TIMEOUT)),
+    )
+    try:
+        ollama_timeout = int(timeout_value)
+        if ollama_timeout <= 0:
+            raise ValueError
+    except (TypeError, ValueError):
+        ollama_timeout = DEFAULT_OLLAMA_TIMEOUT
     ai_instructions = get_setting_value('ai_instructions', '')
     api_url = f'{ollama_url}/api/generate'
 
@@ -58,7 +73,7 @@ def ai_chat():
             headers={'Content-Type': 'application/json'},
             method='POST',
         )
-        with urllib_request.urlopen(req, timeout=45) as response:
+        with urllib_request.urlopen(req, timeout=ollama_timeout) as response:
             raw = response.read().decode('utf-8')
             result = json.loads(raw)
             ai_html = (result.get('response') or '').strip()
