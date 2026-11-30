@@ -726,8 +726,8 @@ header h1 {
     line-height: 1;
 }
 
-/* Mobile menu dropdown */
-@media (max-width: 768px) {
+/* Tablet & mobile menu dropdown */
+@media (max-width: 1024px) {
     .menu-toggle {
         display: block;
     }
@@ -753,7 +753,7 @@ header h1 {
         display: flex;
     }
 
-    .header-right {
+    header {
         position: relative;
     }
 }
@@ -1760,12 +1760,6 @@ body.dark-theme .btn-icon.btn-export:hover {
         justify-content: center;
         gap: 4px;
         order: 2;
-    }
-
-    .header-actions {
-        width: auto;
-        flex-wrap: wrap;
-        justify-content: center;
     }
 
     .search-box {
