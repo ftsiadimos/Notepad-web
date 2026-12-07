@@ -30,15 +30,71 @@
 
             <div class="form-group">
                 <label for="content">Content</label>
-                <div id="editor"></div>
-                <div style="margin-top: 8px; display: flex; gap: 8px;">
-                    <button type="button" id="cleanInlineFormatBtn" class="btn btn-small" style="background-color: #e8f4f8; color: #2980b9;">
-                        🧹 Clean Inline Format (Bold, Italic, Colors)
-                    </button>
-                    <button type="button" id="removeAllFormatBtn" class="btn btn-small" style="background-color: #ffe4e1; color: #e74c3c;">
-                        ✗ Remove All Format
-                    </button>
+                <div id="editorToolbar" class="ql-toolbar ql-snow editor-toolbar" role="toolbar" aria-label="Note formatting">
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Style</span>
+                        <span class="toolbar-controls">
+                            <select class="ql-header" aria-label="Text style">
+                                <option value="1">Heading 1</option>
+                                <option value="2">Heading 2</option>
+                                <option value="3">Heading 3</option>
+                                <option selected>Normal</option>
+                            </select>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Text</span>
+                        <span class="toolbar-controls">
+                            <button type="button" class="ql-bold" title="Bold" aria-label="Bold"></button>
+                            <button type="button" class="ql-italic" title="Italic" aria-label="Italic"></button>
+                            <button type="button" class="ql-underline" title="Underline" aria-label="Underline"></button>
+                            <button type="button" class="ql-strike" title="Strikethrough" aria-label="Strikethrough"></button>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Color</span>
+                        <span class="toolbar-controls">
+                            <select class="ql-color" aria-label="Text color"></select>
+                            <select class="ql-background" aria-label="Highlight color"></select>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Paragraph</span>
+                        <span class="toolbar-controls">
+                            <select class="ql-align" aria-label="Text alignment"></select>
+                            <button type="button" class="ql-list" value="ordered" title="Numbered list" aria-label="Numbered list"></button>
+                            <button type="button" class="ql-list" value="bullet" title="Bulleted list" aria-label="Bulleted list"></button>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Blocks</span>
+                        <span class="toolbar-controls">
+                            <button type="button" class="ql-blockquote" title="Quote" aria-label="Quote"></button>
+                            <button type="button" class="ql-code-block" title="Code block" aria-label="Code block"></button>
+                            <button type="button" class="ql-indent" value="-1" title="Decrease indent" aria-label="Decrease indent"></button>
+                            <button type="button" class="ql-indent" value="+1" title="Increase indent" aria-label="Increase indent"></button>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group">
+                        <span class="toolbar-group-label">Insert</span>
+                        <span class="toolbar-controls">
+                            <button type="button" class="ql-link" title="Add link" aria-label="Add link"></button>
+                            <button type="button" class="ql-image" title="Add image" aria-label="Add image"></button>
+                        </span>
+                    </span>
+                    <span class="ql-formats toolbar-group toolbar-cleanup">
+                        <span class="toolbar-group-label">Clean</span>
+                        <span class="toolbar-controls">
+                            <button type="button" id="cleanInlineFormatBtn" class="toolbar-action" title="Remove inline formatting" aria-label="Remove inline formatting">
+                                <span aria-hidden="true">Clear</span>
+                            </button>
+                            <button type="button" id="removeAllFormatBtn" class="toolbar-action toolbar-action-danger" title="Remove all formatting" aria-label="Remove all formatting">
+                                <span aria-hidden="true">Reset</span>
+                            </button>
+                        </span>
+                    </span>
                 </div>
+                <div id="editor"></div>
                 <input type="hidden" name="content" id="content-input">
             </div>
 
@@ -72,7 +128,7 @@
 
         <!-- Store note content data outside form for JS access -->
         <script type="application/json" id="editor-initial-content">
-            {{ note.content | tojson if note and note.content else '""' }}
+            {{ (note.content if note and note.content else '') | tojson }}
         </script>
 {% endblock %}
 
@@ -105,30 +161,10 @@
             theme: 'snow',
             placeholder: 'Write your note here...',
             modules: {
-                toolbar: [
-                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                    ['bold', 'italic', 'underline', 'strike'],
-                    [{ 'color': [] }, { 'background': [] }],
-                    [{ 'font': [] }],
-                    [{ 'align': [] }],
-                    ['blockquote', 'code-block'],
-                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                    [{ 'indent': '-1'}, { 'indent': '+1' }],
-                    ['link', 'image'],
-                    ['clean']
-                ],
+                toolbar: '#editorToolbar',
             },
         });
 
-        // Set tooltip for clean button
-        setTimeout(() => {
-            const cleanBtn = document.querySelector('button[value="clean"]');
-            if (cleanBtn) {
-                cleanBtn.title = 'Remove inline formatting (bold, italic, colors)';
-                cleanBtn.style.backgroundColor = '#e8f4f8';
-                cleanBtn.style.color = '#2980b9';
-            }
-        }, 100);
         if (noteContent && noteContent.length > 0) {
             try {
                 const delta = quill.clipboard.convert({
@@ -174,8 +210,7 @@
             removeAllBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 const text = quill.getText().trim();
-                quill.setContents([]);
-                quill.insertText(0, text);
+                quill.setContents([{ insert: `${text}\n` }], 'user');
                 console.log('✓ All formatting removed');
             });
         }

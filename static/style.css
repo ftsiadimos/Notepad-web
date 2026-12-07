@@ -46,13 +46,13 @@
     --flash-warning-border: #ddd0a8;
     
     /* Quill editor */
-    --quill-border: #ddd3c5;
-    --quill-toolbar-bg: #f2ece3;
-    --quill-toolbar-text: #2980b9;
-    --quill-toolbar-hover-bg: #e8dfd3;
-    --quill-strip-bg: #fde4dd;
-    --quill-strip-text: #c0392b;
-    --quill-strip-hover-bg: #f7d0c8;
+    --quill-border: #243b68;
+    --quill-toolbar-bg: #eef4ff;
+    --quill-toolbar-text: #315fc4;
+    --quill-toolbar-hover-bg: #dce8ff;
+    --quill-strip-bg: #fff0ed;
+    --quill-strip-text: #c24135;
+    --quill-strip-hover-bg: #ffdcd5;
     
     /* AI helper */
     --ai-bg: #faf6f0;
@@ -117,13 +117,13 @@ body.dark-theme {
     --flash-warning-border: #4a3a10;
     
     /* Quill editor dark theme */
-    --quill-border: #2d3140;
-    --quill-toolbar-bg: #1e2230;
-    --quill-toolbar-text: #8ab4f8;
-    --quill-toolbar-hover-bg: #252a3a;
-    --quill-strip-bg: #2a1a1a;
-    --quill-strip-text: #f87171;
-    --quill-strip-hover-bg: #352020;
+    --quill-border: #496795;
+    --quill-toolbar-bg: #202b43;
+    --quill-toolbar-text: #a9c5ff;
+    --quill-toolbar-hover-bg: #2d3b58;
+    --quill-strip-bg: #3b2228;
+    --quill-strip-text: #ff9a94;
+    --quill-strip-hover-bg: #512b33;
     
     /* AI helper — calm blues, not harsh */
     --ai-bg: #151d2e;
@@ -214,6 +214,26 @@ body.dark-theme .ql-snow .ql-tooltip .ql-action {
 
 body.dark-theme .ql-snow .ql-tooltip.ql-flip .ql-preview {
     color: var(--text-muted);
+}
+
+body.dark-theme .editor-toolbar.ql-toolbar.ql-snow {
+    background:
+        radial-gradient(circle at 8% 0, rgba(91, 140, 214, 0.24), transparent 36%),
+        linear-gradient(135deg, #141d30 0%, #223558 55%, #172741 100%);
+}
+
+body.dark-theme .editor-toolbar.ql-toolbar.ql-snow .ql-picker-options {
+    background: #202b43;
+    border-color: #405477;
+}
+
+body.dark-theme .editor-toolbar.ql-toolbar.ql-snow .ql-picker-item {
+    color: #dce7ff;
+}
+
+body.dark-theme .editor-toolbar.ql-toolbar.ql-snow .ql-picker-item:hover,
+body.dark-theme .editor-toolbar.ql-toolbar.ql-snow .ql-picker-item.ql-selected {
+    color: #ffffff;
 }
 
 /* Dark theme: button gradients — softer, more muted */
@@ -1601,43 +1621,131 @@ body.dark-theme .btn-icon.btn-export:hover {
 }
 
 /* Quill Editor Styles */
-.ql-toolbar.ql-snow {
-    border: 2px solid var(--quill-border);
-    border-radius: 6px 6px 0 0;
-    background: var(--bg-secondary);
+.editor-toolbar.ql-toolbar.ql-snow {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 1px solid var(--quill-border);
+    border-radius: 12px 12px 0 0;
+    background:
+        radial-gradient(circle at 5% 0, rgba(105, 151, 235, 0.34), transparent 34%),
+        linear-gradient(135deg, #1c2e50 0%, #294f82 55%, #19375f 100%);
+    box-shadow: 0 8px 20px rgba(28, 46, 80, 0.18);
+    padding: 10px;
 }
 
-/* Highlight formatting cleanup buttons */
-.ql-toolbar.ql-snow button[data-format="clean"],
-.ql-toolbar.ql-snow button[data-format="stripFormat"] {
-    font-weight: bold;
-    padding: 0 8px;
-    border-radius: 4px;
-    margin: 0 2px;
+.editor-toolbar .ql-formats.toolbar-group {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-right: 0;
+    padding: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+    background: rgba(9, 23, 47, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.ql-toolbar.ql-snow button[data-format="clean"] {
-    background-color: var(--quill-toolbar-bg);
-    color: var(--quill-toolbar-text);
+.toolbar-group-label {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
-.ql-toolbar.ql-snow button[data-format="clean"]:hover {
-    background-color: var(--quill-toolbar-hover-bg);
+.toolbar-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
 }
 
-.ql-toolbar.ql-snow button[data-format="stripFormat"] {
-    background-color: var(--quill-strip-bg);
-    color: var(--quill-strip-text);
+.editor-toolbar.ql-snow button {
+    border-radius: 6px;
 }
 
-.ql-toolbar.ql-snow button[data-format="stripFormat"]:hover {
-    background-color: var(--quill-strip-hover-bg);
+.editor-toolbar.ql-toolbar.ql-snow .ql-stroke {
+    stroke: #eff5ff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow .ql-fill {
+    fill: #eff5ff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow .ql-picker-label {
+    color: #eff5ff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow button:hover,
+.editor-toolbar.ql-toolbar.ql-snow button:focus-visible,
+.editor-toolbar.ql-toolbar.ql-snow button.ql-active,
+.editor-toolbar.ql-toolbar.ql-snow .ql-picker-label:hover,
+.editor-toolbar.ql-toolbar.ql-snow .ql-picker-label.ql-active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow button:hover .ql-stroke,
+.editor-toolbar.ql-toolbar.ql-snow button:focus-visible .ql-stroke,
+.editor-toolbar.ql-toolbar.ql-snow button.ql-active .ql-stroke {
+    stroke: #ffffff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow button:hover .ql-fill,
+.editor-toolbar.ql-toolbar.ql-snow button:focus-visible .ql-fill,
+.editor-toolbar.ql-toolbar.ql-snow button.ql-active .ql-fill {
+    fill: #ffffff;
+}
+
+.editor-toolbar.ql-toolbar.ql-snow .ql-picker-options {
+    background: #f8fbff;
+    border: 1px solid #b9c9e4;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(17, 35, 65, 0.22);
+}
+
+.editor-toolbar.ql-toolbar.ql-snow .ql-picker-item {
+    color: #243b68;
+}
+
+.editor-toolbar.ql-snow button.toolbar-action {
+    width: auto;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(129, 230, 190, 0.28);
+    border-radius: 6px;
+    background: rgba(31, 137, 102, 0.28);
+    color: #c9ffe9;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.editor-toolbar.ql-snow button.toolbar-action:hover,
+.editor-toolbar.ql-snow button.toolbar-action:focus-visible {
+    background: #2d9975;
+    color: #ffffff;
+}
+
+.editor-toolbar.ql-snow button.toolbar-action-danger {
+    border-color: rgba(255, 145, 135, 0.3);
+    background: rgba(175, 61, 69, 0.32);
+    color: #ffd3ce;
+}
+
+.editor-toolbar.ql-snow button.toolbar-action-danger:hover,
+.editor-toolbar.ql-snow button.toolbar-action-danger:focus-visible {
+    background: #c64c56;
+    color: #ffffff;
 }
 
 .ql-container.ql-snow {
-    border: 2px solid var(--quill-border);
+    border: 1px solid var(--quill-border);
     border-top: none;
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 12px 12px;
     font-family: inherit;
     font-size: 1rem;
     min-height: 300px;
@@ -1652,6 +1760,45 @@ body.dark-theme .btn-icon.btn-export:hover {
 .ql-editor.ql-blank::before {
     color: var(--placeholder-color);
     font-style: normal;
+}
+
+@media (max-width: 768px) {
+    .editor-toolbar.ql-toolbar.ql-snow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 9px;
+        padding: 9px;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .editor-toolbar .ql-formats.toolbar-group {
+        flex: 0 0 auto;
+        padding: 7px;
+    }
+
+    .editor-toolbar.ql-snow .toolbar-controls > button,
+    .editor-toolbar.ql-snow .toolbar-controls > .ql-picker {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .editor-toolbar.ql-snow .ql-picker-label {
+        display: flex;
+        align-items: center;
+    }
+
+    .editor-toolbar.ql-snow button.toolbar-action {
+        height: 38px;
+        padding-inline: 12px;
+    }
+
+    .ql-container.ql-snow,
+    .ql-editor {
+        min-height: 240px;
+    }
 }
 
 .ai-helper {
@@ -1739,6 +1886,23 @@ body.dark-theme .btn-icon.btn-export:hover {
 
 /* Mobile breakpoint */
 @media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .note-form {
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .note-form > * {
+        min-width: 0;
+    }
+
+    .ai-helper {
+        padding: 12px;
+    }
+
     header {
         flex-direction: column;
         align-items: stretch;
@@ -1789,12 +1953,28 @@ body.dark-theme .btn-icon.btn-export:hover {
 
     .ai-helper-header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .ai-helper-header .btn,
+    .ai-helper-actions .btn {
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.3;
     }
 }
 
 /* Small mobile breakpoint */
 @media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .note-form {
+        padding: 14px;
+    }
+
     header {
         padding: 8px 10px;
     }
