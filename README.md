@@ -1,13 +1,14 @@
 # Notepad Web
 
-Notepad Web is a lightweight Flask application for writing, organizing, and exporting notes in a clean browser-based interface. It stores notes in SQLite, supports rich text editing, exports notes to PDF, and can optionally use Ollama to rewrite or improve note content.
+Notepad Web is a lightweight Flask application for writing, organizing, and exporting notes in a clean browser-based interface. It stores notes in SQLite, supports rich text editing, exports notes to PDF and Word, and can optionally use Ollama to rewrite or improve note content.
 
 ## Features
 
 - Rich-text editing with a WYSIWYG-style editor
 - Create, update, and delete notes
 - Search notes by title and content
-- PDF export for a single note or the full notebook
+- Export notes to PDF (single note or full notebook)
+- Export notes to Word (.docx) format
 - Persistent storage with SQLite
 - Theme and app settings managed in the UI
 - Optional AI writing assistance via Ollama
@@ -18,9 +19,10 @@ Notepad Web is a lightweight Flask application for writing, organizing, and expo
 
 - Flask
 - Flask-SQLAlchemy
-- Flask-Migrate
+- Flask-Migrate (Alembic)
 - SQLite
 - ReportLab for PDF generation
+- python-docx for Word export
 - HTML, CSS, and vanilla JavaScript for the frontend
 
 ## Requirements
@@ -116,20 +118,20 @@ http://localhost:5223
 
 ## Configuration
 
-The app reads a few runtime settings from environment variables, and some app preferences are stored in the SQLite database through the Settings page.
+The app reads runtime settings from environment variables, and some app preferences are stored in the SQLite database through the Settings page.
 
 ### Environment variables
 
+A `.env.example` file is included with defaults. Copy it to `.env` and adjust as needed:
+
 ```bash
-export FLASK_RUN_HOST=0.0.0.0
-export FLASK_RUN_PORT=5223
-export FLASK_DEBUG=False
+export FLASK_ENV=development
+export FLASK_DEBUG=True
 export SECRET_KEY=change-me-in-production
 export DATABASE_URL=sqlite:///notepad.db
+export PORT=5223
 export OLLAMA_TIMEOUT=300
 ```
-
-You can also put these in a `.env` file if your workflow loads it automatically.
 
 ### Ollama settings
 
@@ -170,6 +172,10 @@ http://localhost:11434
 - Export a single note from its card or edit view
 - Export all notes from the main page
 
+### Export to Word
+
+- Export notes to `.docx` format for further editing in Microsoft Word.
+
 ### Use the AI assistant
 
 - Open the Settings page
@@ -181,35 +187,42 @@ http://localhost:11434
 
 ```text
 notepad-web/
-├── app.py
-├── models.py
-├── run.py
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── README.md
-├── VERSION
-├── instance/
+├── app.py                  # Flask application factory
+├── models.py               # SQLAlchemy models
+├── run.py                  # Entry point
+├── requirements.txt        # Python dependencies
+├── VERSION                 # Current version (3.1.5)
+├── Dockerfile              # Container image definition
+├── docker-compose.yml      # Local dev compose
+├── .env.example            # Example environment variables
+├── .flaskenv               # Flask CLI env
+├── .dockerignore           # Docker build exclusions
+├── migrations/             # Alembic database migrations
+├── instance/               # SQLite database (auto-created)
 ├── routes/
 │   ├── __init__.py
-│   ├── ai.py
-│   ├── api.py
-│   ├── exports.py
-│   ├── notes.py
-│   └── settings.py
+│   ├── ai.py               # Ollama AI endpoints
+│   ├── api.py              # API routes
+│   ├── book.py             # Book/export view
+│   ├── exports.py          # PDF export logic
+│   ├── notes.py            # Note CRUD routes
+│   └── settings.py         # Settings routes
 ├── static/
-│   └── style.css
+│   └── style.css           # Application styles
 ├── templates/
-│   ├── 404.html
-│   ├── 500.html
-│   ├── about.html
-│   ├── index.html
-│   ├── note_form.html
-│   └── settings.html
+│   ├── base.html           # Base template
+│   ├── 404.html            # Not found page
+│   ├── 500.html            # Server error page
+│   ├── about.html          # About page
+│   ├── book.html           # Book/export view
+│   ├── index.html          # Home / note list
+│   ├── note_form.html      # Note create/edit form
+│   └── settings.html       # Settings page
 └── utils/
     ├── __init__.py
-    ├── helpers.py
-    └── pdf.py
+    ├── helpers.py          # Shared utilities
+    ├── pdf.py              # PDF generation
+    └── word.py             # Word (.docx) export
 ```
 
 ## Troubleshooting
@@ -222,7 +235,7 @@ Check whether another service is using port 5223:
 lsof -i :5223
 ```
 
-If needed, stop the conflicting process or change the port with `FLASK_RUN_PORT`.
+If needed, stop the conflicting process or change the port with `PORT` or `FLASK_RUN_PORT`.
 
 ### Ollama connection errors
 
@@ -248,12 +261,13 @@ python run.py
 This project is intentionally simple and easy to extend:
 
 - Note logic lives in `models.py`
-- Routes are organized in the `routes/` directory (`notes.py`, `ai.py`, `api.py`, `exports.py`, `settings.py`)
-- Utility functions live in `utils/` (`helpers.py`, `pdf.py`)
+- Routes are organized in the `routes/` directory (`notes.py`, `ai.py`, `api.py`, `book.py`, `exports.py`, `settings.py`)
+- Utility functions live in `utils/` (`helpers.py`, `pdf.py`, `word.py`)
 - App configuration is created in `app.py`
 - The entry point is `run.py`
+- Database migrations are managed by Flask-Migrate (Alembic) in the `migrations/` directory
 
 ## License
 
-This project is provided as-is for personal and educational use. If you want to add a license, it is recommended to use one appropriate for your deployment and distribution requirements.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/ftsiadimos/notepad-web/blob/main/LICENSE) file for details.
 
