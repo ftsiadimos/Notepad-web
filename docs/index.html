@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad Web — Lightweight Flask Notes App</title>
+    <meta name="description" content="Notepad Web is a lightweight Flask application for writing, organizing, and exporting notes in a clean browser-based interface.">
+    <style>
+        :root {
+            --bg-primary: #f6f5f1;
+            --bg-secondary: #fdfcf9;
+            --text-primary: #2f3432;
+            --text-secondary: #4f5854;
+            --text-muted: #69726e;
+            --border-color: #dedbd3;
+            --accent: #a84f32;
+            --accent-dark: #843b25;
+            --code-bg: #f2ece3;
+            --shadow: rgba(36, 42, 39, 0.07);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header.hero {
+            background: linear-gradient(135deg, #fdfcf9 0%, #f1eee8 100%);
+            border-bottom: 3px solid var(--accent-dark);
+            padding: 4rem 1.5rem 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p.tagline {
+            max-width: 640px;
+            margin: 1rem auto 0;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+        }
+
+        .badges {
+            margin-top: 1.25rem;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 999px;
+            padding: 0.25rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .cta {
+            margin-top: 1.75rem;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-dark); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+        .btn-secondary:hover { background: rgba(168, 79, 50, 0.08); }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section { margin-bottom: 3rem; }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--accent-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        ul.feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.5rem 1.5rem;
+        }
+
+        ul.feature-list li::before {
+            content: "✦ ";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>📝 Notepad <span>Web</span></h1>
+        <p class="tagline">
+            A lightweight Flask application for writing, organizing, and exporting notes
+            in a clean browser-based interface.
+        </p>
+        <div class="badges">
+            <span class="badge">Flask</span>
+            <span class="badge">SQLite</span>
+            <span class="badge">Docker</span>
+            <span class="badge">v3.2.0</span>
+        </div>
+        <div class="cta">
+            <a class="btn btn-primary" href="#quick-start">Quick Start</a>
+            <a class="btn btn-secondary" href="https://github.com/ftsiadimos/notepad-web">GitHub Repository</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="features">
+            <h2>Features</h2>
+            <ul class="feature-list">
+                <li>Rich-text editing with a WYSIWYG-style editor</li>
+                <li>Create, update, and delete notes</li>
+                <li>Search notes by title and content</li>
+                <li>Export notes to PDF (single note or full notebook)</li>
+                <li>Export notes to Word (.docx) format</li>
+                <li>Persistent storage with SQLite</li>
+                <li>Theme and app settings managed in the UI</li>
+                <li>Optional AI writing assistance via Ollama</li>
+                <li>Responsive layout for desktop and smaller screens</li>
+                <li>Docker support for easy local deployment</li>
+            </ul>
+        </section>
+
+        <section id="docker">
+            <h2>Run with Docker</h2>
+            <p>Pull the image and start a container:</p>
+            <pre><code>docker pull ghcr.io/ftsiadimos/notepad-web:latest
+
+docker run -d \
+  --name notepad-web \
+  -p 5223:5223 \
+  -v notepad-data:/app/instance \
+  -e SECRET_KEY=change-me-in-production \
+  ghcr.io/ftsiadimos/notepad-web:latest</code></pre>
+            <p style="margin-top: 0.75rem;">The application will be available at <strong>http://localhost:5223</strong>.</p>
+        </section>
+
+        <section id="quick-start">
+            <h2>Quick Start from Source</h2>
+            <pre><code>git clone &lt;repository-url&gt;
+cd notepad-web
+
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
+python run.py</code></pre>
+            <p style="margin-top: 0.75rem;">Then open <strong>http://localhost:5223</strong> in your browser.</p>
+        </section>
+
+        <section id="tech">
+            <h2>Tech Stack</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Backend</h3>
+                    <p>Flask, Flask-SQLAlchemy, Flask-Migrate (Alembic), SQLite.</p>
+                </div>
+                <div class="card">
+                    <h3>Exports</h3>
+                    <p>ReportLab for PDF generation and python-docx for Word export.</p>
+                </div>
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <p>HTML, CSS, and vanilla JavaScript with a responsive layout.</p>
+                </div>
+                <div class="card">
+                    <h3>AI (optional)</h3>
+                    <p>Ollama integration for rewriting, expanding, summarizing, or improving notes.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Notepad Web v3.2.0 — built with Flask.<br>
+            <a href="https://github.com/ftsiadimos/notepad-web">GitHub</a> ·
+            <a href="README.md">Documentation</a>
+        </p>
+    </footer>
+</body>
+</html>
