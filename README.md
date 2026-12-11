@@ -2,6 +2,8 @@
 
 Notepad Web is a lightweight Flask application for writing, organizing, and exporting notes in a clean browser-based interface. It stores notes in SQLite, supports rich text editing, exports notes to PDF and Word, and can optionally use Ollama to rewrite or improve note content.
 
+<img src="mis/image.png" alt="Notepad screenshot" style="border: 4px solid #444; padding: 4px;" />
+
 ## Features
 
 - Rich-text editing with a WYSIWYG-style editor
