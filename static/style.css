@@ -1,10 +1,10 @@
 /* ===== CSS Custom Properties (Light Theme - Default) ===== */
 :root {
-    /* Base palette — warm honey-sand tones */
-    --bg-primary: #f6f5f1;
-    --bg-secondary: #fdfcf9;
-    --bg-tertiary: #efede7;
-    --bg-elevated: #f1eee8;
+    /* Base palette — soft lavender-tinted tones */
+    --bg-primary: #fdf7ef;
+    --bg-secondary: #fffdf9;
+    --bg-tertiary: #f6ecdd;
+    --bg-elevated: #f8efe1;
     
     /* Text colors — warm dark brown-gray */
     --text-primary: #2f3432;
@@ -12,38 +12,38 @@
     --text-muted: #69726e;
     --text-heading: #2f3432;
     
-    /* Borders — warm sand */
-    --border-color: #dedbd3;
-    --border-focus: #a84f32;
-    --header-border: #843b25;
+    /* Borders — soft lilac */
+    --border-color: #eadfce;
+    --border-focus: #ea580c;
+    --header-border: #9a3412;
     
     /* Shadows — soft, warm */
     --shadow-color: rgba(36, 42, 39, 0.07);
     --shadow-hover: rgba(36, 42, 39, 0.11);
     
     /* Interactive elements */
-    --toggle-bg: #dedbd3;
-    --toggle-active: #a84f32;
+    --toggle-bg: #eadfce;
+    --toggle-active: #ea580c;
     --toggle-knob: #ffffff;
     
     /* Code blocks */
-    --code-bg: #f2ece3;
+    --code-bg: #fbeed8;
     
-    /* Card hover states — warm, inviting */
-    --card-hover-bg: #f7e9df;
-    --card-hover-text: #a84f32;
-    --card-hover-bg-hover: #f1eee8;
+    /* Card hover states — vivid violet */
+    --card-hover-bg: #ffe8cc;
+    --card-hover-text: #c2410c;
+    --card-hover-bg-hover: #f8efe1;
     
     /* Focus ring */
-    --focus-outline: #a84f32;
+    --focus-outline: #ea580c;
     
-    /* Flash messages — warm, readable */
-    --flash-success-bg: #d4e4d0;
-    --flash-success-text: #2e5a1e;
-    --flash-success-border: #b8d0b0;
-    --flash-warning-bg: #f0e8d0;
-    --flash-warning-text: #7a6c10;
-    --flash-warning-border: #ddd0a8;
+    /* Flash messages — vivid, readable */
+    --flash-success-bg: #ccf2dd;
+    --flash-success-text: #046c4e;
+    --flash-success-border: #9fe5c3;
+    --flash-warning-bg: #fdf0c9;
+    --flash-warning-text: #92600a;
+    --flash-warning-border: #f5dd97;
     
     /* Quill editor */
     --quill-border: #243b68;
@@ -55,13 +55,13 @@
     --quill-strip-hover-bg: #ffdcd5;
     
     /* AI helper */
-    --ai-bg: #faf6f0;
-    --ai-border: #ddd3c5;
-    --ai-title: #3a2e24;
-    --ai-subtitle: #6b5e52;
-    --ai-status: #1d4ed8;
-    --ai-response-bg: #faf6f0;
-    --ai-response-border: #ddd3c5;
+    --ai-bg: #fff5ea;
+    --ai-border: #f0dcc3;
+    --ai-title: #7c2d12;
+    --ai-subtitle: #8a6b52;
+    --ai-status: #dc2626;
+    --ai-response-bg: #fff5ea;
+    --ai-response-border: #f0dcc3;
     
     /* Misc */
     --placeholder-color: #8b938f;
@@ -71,11 +71,11 @@
 
 /* ===== Dark Theme ===== */
 body.dark-theme {
-    /* Base palette — warm, deep, refined */
-    --bg-primary: #171c1a;
-    --bg-secondary: #222825;
-    --bg-tertiary: #303734;
-    --bg-elevated: #29302d;
+    /* Base palette — deep indigo-violet */
+    --bg-primary: #1f1710;
+    --bg-secondary: #2b2318;
+    --bg-tertiary: #3a2f20;
+    --bg-elevated: #33291b;
     
     /* Text — warm whites, good contrast */
     --text-primary: #e6e9e5;
@@ -83,38 +83,38 @@ body.dark-theme {
     --text-muted: #adb7b1;
     --text-heading: #f3f4f2;
     
-    /* Borders — subtle, not harsh */
-    --border-color: #3b4540;
-    --border-focus: #e5a07b;
-    --header-border: #563529;
+    /* Borders — subtle violet-gray */
+    --border-color: #57452c;
+    --border-focus: #fdba74;
+    --header-border: #7c2d12;
     
     /* Shadows — soft, not harsh black */
     --shadow-color: rgba(0, 0, 0, 0.24);
     --shadow-hover: rgba(0, 0, 0, 0.34);
     
     /* Interactive */
-    --toggle-bg: #3b4540;
-    --toggle-active: #e5a07b;
+    --toggle-bg: #57452c;
+    --toggle-active: #fdba74;
     --toggle-knob: #ffffff;
     
     /* Code blocks */
-    --code-bg: #1e2230;
+    --code-bg: #30261a;
     
     /* Card hover states — subtle, not glaring */
-    --card-hover-bg: #422d24;
-    --card-hover-text: #e5a07b;
-    --card-hover-bg-hover: #333b37;
+    --card-hover-bg: #59321a;
+    --card-hover-text: #fed7aa;
+    --card-hover-bg-hover: #453723;
     
     /* Focus ring */
-    --focus-outline: #e5a07b;
+    --focus-outline: #fdba74;
     
     /* Flash messages — readable, not neon */
-    --flash-success-bg: #14291e;
-    --flash-success-text: #6ee7b7;
-    --flash-success-border: #1e4a32;
-    --flash-warning-bg: #2a2010;
-    --flash-warning-text: #fcd34d;
-    --flash-warning-border: #4a3a10;
+    --flash-success-bg: #0e2b21;
+    --flash-success-text: #5eead4;
+    --flash-success-border: #175239;
+    --flash-warning-bg: #2d2410;
+    --flash-warning-text: #fbbf24;
+    --flash-warning-border: #57430f;
     
     /* Quill editor dark theme */
     --quill-border: #496795;
@@ -125,14 +125,14 @@ body.dark-theme {
     --quill-strip-text: #ff9a94;
     --quill-strip-hover-bg: #512b33;
     
-    /* AI helper — calm blues, not harsh */
-    --ai-bg: #151d2e;
-    --ai-border: #1e3050;
-    --ai-header-title: #93b8f0;
-    --ai-subtitle-color: #6b8ab8;
-    --ai-status-color: #5b8cd6;
-    --ai-response-bg: #1a2235;
-    --ai-response-border: #253045;
+    /* AI helper — glowing violets, not harsh */
+    --ai-bg: #302010;
+    --ai-border: #59381a;
+    --ai-header-title: #fdba74;
+    --ai-subtitle-color: #c29a6b;
+    --ai-status-color: #fb923c;
+    --ai-response-bg: #3a2510;
+    --ai-response-border: #5c3a1a;
     
     /* Misc */
     --placeholder-color: #77827c;
@@ -238,14 +238,14 @@ body.dark-theme .editor-toolbar.ql-toolbar.ql-snow .ql-picker-item.ql-selected {
 
 /* Dark theme: button gradients — softer, more muted */
 body.dark-theme .btn-primary {
-    background: #e5a07b;
-    border-color: #e5a07b;
-    color: #211712;
+    background: #fdba74;
+    border-color: #fdba74;
+    color: #241207;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 body.dark-theme .btn-primary:hover {
-    background: #f0b693;
+    background: #fedcb8;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
@@ -417,7 +417,7 @@ body.dark-theme .menu-toggle:hover {
 }
 
 body.dark-theme header {
-    background: linear-gradient(135deg, #563529 0%, #7c4935 100%);
+    background: linear-gradient(135deg, #9a3412 0%, #c2410c 55%, #d97706 100%);
 }
 
 body.dark-theme header .btn-primary,
@@ -686,7 +686,7 @@ header {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     padding: 16px 28px;
-    background: linear-gradient(135deg, #86422d 0%, #b45d3e 100%);
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fbbf24 100%);
     border-radius: 0;
     border: 0;
     box-shadow: 0 10px 30px rgba(36, 42, 39, 0.11);
@@ -1023,15 +1023,15 @@ header select.btn option {
 }
 
 .btn-primary {
-    background: #a84f32;
+    background: #ea580c;
     color: white;
-    border-color: #843b25;
-    box-shadow: 0 2px 6px rgba(132, 59, 37, 0.2);
+    border-color: #c2410c;
+    box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25);
 }
 
 .btn-primary:hover {
-    background: #843b25;
-    box-shadow: 0 4px 10px rgba(132, 59, 37, 0.25);
+    background: #c2410c;
+    box-shadow: 0 4px 10px rgba(194, 65, 12, 0.3);
     transform: translateY(-1px);
 }
 
@@ -2261,8 +2261,8 @@ body.dark-theme .btn-icon.btn-export:hover {
 }
 
 .btn-primary:hover {
-    background: #843b25;
-    border-color: #843b25;
+    background: #c2410c;
+    border-color: #c2410c;
 }
 
 /* Responsive */
